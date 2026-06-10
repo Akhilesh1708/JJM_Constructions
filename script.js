@@ -11,12 +11,14 @@ document.addEventListener('DOMContentLoaded', function () {
     menuToggle.addEventListener('click', () => {
       const isOpen = nav.classList.toggle('open');
       menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
       menuToggle.textContent = isOpen ? '✕' : '☰';
     });
     nav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         nav.classList.remove('open');
         menuToggle.setAttribute('aria-expanded', false);
+        menuToggle.setAttribute('aria-label', 'Open menu');
         menuToggle.textContent = '☰';
       });
     });
@@ -24,6 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!nav.contains(e.target) && !menuToggle.contains(e.target)) {
         nav.classList.remove('open');
         menuToggle.setAttribute('aria-expanded', false);
+        menuToggle.setAttribute('aria-label', 'Open menu');
         menuToggle.textContent = '☰';
       }
     });
@@ -255,11 +258,17 @@ document.addEventListener('DOMContentLoaded', function () {
       message += `\n\n_Sent from JJM Constructions website_`;
 
       const url = `https://wa.me/918894620555?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank');
+      const whatsappWindow = window.open(url, '_blank', 'noopener');
 
       if (formSuccess) {
         formSuccess.style.display = 'block';
+        const fallbackLink = formSuccess.querySelector('a');
+        if (fallbackLink) fallbackLink.href = url;
         setTimeout(() => { formSuccess.style.display = 'none'; }, 8000);
+      }
+
+      if (!whatsappWindow) {
+        window.location.href = url;
       }
     });
   }

@@ -8,10 +8,11 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://jjmconstructions.in/contact.html" />
+  <link rel="canonical" href="https://jjm-constructions.vercel.app/contact.html" />
+  <meta property="og:url" content="https://jjm-constructions.vercel.app/contact.html" />
   <meta property="og:title" content="Contact JJM Constructions – Free Quote, Himachal Pradesh" />
   <meta property="og:description" content="Get a free quote for civil construction in HP. Call +91 88946 20555 or WhatsApp us directly." />
-  <meta property="og:image" content="hero.jpg" />
+  <meta property="og:image" content="https://jjm-constructions.vercel.app/hero.jpg" />
   <meta property="og:site_name" content="JJM Constructions" />
 
   <!-- JSON-LD -->
@@ -20,7 +21,7 @@
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "name": "Contact JJM Constructions",
-    "url": "https://jjmconstructions.in/contact.html",
+    "url": "https://jjm-constructions.vercel.app/contact.html",
     "mainEntity": {
       "@type": "LocalBusiness",
       "name": "JJM Constructions",
@@ -59,14 +60,14 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="index.html" class="brand">
-        <img src="logo.jpg" alt="JJM Constructions logo" class="brand-logo" />
+        <img src="logo.jpg" alt="JJM Constructions logo" class="brand-logo" width="58" height="58" />
         <div>
           <strong>JJM Constructions</strong>
           <span>Building Strength. Delivering Trust.</span>
         </div>
       </a>
-      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
-      <nav class="nav">
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+      <nav class="nav" id="mainNav">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
         <a href="services.html">Services</a>
@@ -153,22 +154,22 @@
           <div class="form-row">
             <div class="form-group">
               <label for="name">Your Name *</label>
-              <input type="text" id="name" placeholder="e.g. Rajesh Kumar" required autocomplete="name" />
+              <input type="text" id="name" name="name" placeholder="e.g. Rajesh Kumar" required autocomplete="name" />
               <span class="field-error" id="nameError"></span>
             </div>
             <div class="form-group">
               <label for="phone">Phone / WhatsApp *</label>
-              <input type="tel" id="phone" placeholder="+91 98765 43210" required autocomplete="tel" />
+              <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required autocomplete="tel" />
               <span class="field-error" id="phoneError"></span>
             </div>
           </div>
           <div class="form-group">
             <label for="location">Project Location</label>
-            <input type="text" id="location" placeholder="e.g. Manali, Solang Valley, Kullu..." />
+            <input type="text" id="location" name="location" placeholder="e.g. Manali, Solang Valley, Kullu..." autocomplete="address-level2" />
           </div>
           <div class="form-group">
             <label for="type">Type of Work</label>
-            <select id="type">
+            <select id="type" name="work_type">
               <option value="">Select a service...</option>
               <option>Residential Construction</option>
               <option>Commercial Construction</option>
@@ -182,7 +183,7 @@
           </div>
           <div class="form-group">
             <label for="budget">Approximate Budget (optional)</label>
-            <select id="budget">
+            <select id="budget" name="budget">
               <option value="">Select range...</option>
               <option>Under ₹5 Lakh</option>
               <option>₹5 – 15 Lakh</option>
@@ -193,7 +194,7 @@
           </div>
           <div class="form-group">
             <label for="msg">Project Details</label>
-            <textarea id="msg" rows="5" placeholder="Describe your project — location, type of work, timeline, any specific requirements..."></textarea>
+            <textarea id="msg" name="message" rows="5" placeholder="Describe your project — location, type of work, timeline, any specific requirements..."></textarea>
           </div>
           <div class="form-success" id="formSuccess" style="display:none;">
             ✅ Opening WhatsApp with your details. If it doesn't open, <a href="https://wa.me/918894620555" target="_blank">click here</a>.

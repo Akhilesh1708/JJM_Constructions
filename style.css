@@ -964,7 +964,15 @@ textarea { resize: vertical; }
 }
 
 @media (max-width: 760px) {
-  .topbar-content { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  .container { width: min(100% - 1.8rem, 1180px); }
+  .topbar { font-size: 0.78rem; }
+  .topbar-content { flex-direction: column; align-items: flex-start; gap: 0.25rem; padding: 0.4rem 0; }
+  .topbar-links { gap: 0.55rem; line-height: 1.35; }
+  .nav-wrap { padding: 0.55rem 0; }
+  .brand { gap: 0.6rem; min-width: 0; }
+  .brand-logo { width: 46px; height: 46px; border-radius: 10px; }
+  .brand strong { font-size: 1rem; line-height: 1.05; }
+  .brand span { font-size: 0.74rem; line-height: 1.25; }
   .menu-toggle { display: inline-flex; }
   .nav {
     display: none;
@@ -985,8 +993,11 @@ textarea { resize: vertical; }
   .nav-cta { margin-left: 0; text-align: center; }
 
   .hero { min-height: auto; }
-  .hero-content { padding: 4rem 0 3rem; }
-  .hero h1 { font-size: 2.6rem; }
+  .hero-content { padding: 3rem 0 2.6rem; }
+  .hero h1 { font-size: 2.45rem; }
+  .hero p { font-size: 1rem; }
+  .hero-actions { gap: 0.7rem; margin-top: 1.4rem; }
+  .hero-stats { gap: 0.7rem; margin-top: 1.7rem; }
   .stat-box { min-width: 130px; }
 
   .section { padding: 4rem 0; }
